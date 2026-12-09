@@ -14,10 +14,14 @@ meson compile -C build
 meson install -C build
 ```
 
-## requirements
+## build dependencies
 
-- meson
-- a C89-compatible C compiler
+- meson (or muon)
+- a meson backend (e.g. `ninja`)
+- a C89 compiler (e.g. `gcc`)
+
+## runtime dependencies
+
 - openssl
 
 ## usage
@@ -41,11 +45,11 @@ rswc -v https://example.com/file.tar.gz
 
 rswc is **not yet production-ready** for real-world usage.
 
-- [CHANGELOG.md](CHANGELOG.md) -- release history
-- [CONTRIBUTING.md](CONTRIBUTING.md) -- how to report bugs and send patches
+- [CHANGELOG.md](./CHANGELOG.md) -- release history
+- [CONTRIBUTING.md](./CONTRIBUTING.md) -- how to report bugs and send patches
 
 ## license
 
-BSD-3-Clause, see [LICENSE](LICENSE)
+BSD-3-Clause, see [LICENSE](./LICENSE)
 
-> third-party source is specified in [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES).
+> third-party source is specified in [THIRD-PARTY-LICENSES](./THIRD-PARTY-LICENSES).
