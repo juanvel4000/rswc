@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add `Mt` to `rswc.1`'s `AUTHORS` section
 - install licenses, `README.md`, and `CHANGELOG.md`
 - separate build and runtime dependencies in `README.md`
+- add a `-V` flag to print the program's version
 
 ## [0.1.0] - 2026-10-30
 

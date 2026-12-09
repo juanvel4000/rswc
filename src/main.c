@@ -1,3 +1,4 @@
+#include "config.h"
 #include <errno.h>
 #include <limits.h>
 #include <rswc/fetch.h>
@@ -8,7 +9,7 @@
 
 static void usage(void)
 {
-    fprintf(stderr, "usage: rswc [-Av46] [-o output] [-T timeout] url\n");
+    fprintf(stderr, "usage: rswc [-Av46V] [-o output] [-T timeout] url\n");
     exit(EXIT_FAILURE);
 }
 
@@ -32,7 +33,7 @@ int main(int argc, char **argv)
     fetchflags[0] = '\0';
     nfetchflags = 0;
 
-    while ((opt = getopt(argc, argv, "Av46o:T:")) != -1) {
+    while ((opt = getopt(argc, argv, "Av46Vo:T:")) != -1) {
         switch (opt) {
         case 'T':
             errno = 0;
@@ -58,6 +59,9 @@ int main(int argc, char **argv)
                 fetchflags[nfetchflags] = '\0';
             }
             break;
+        case 'V':
+            printf("rswc %s\n", RSWC_VERSION);
+            return EXIT_FAILURE;
         case '?':
             usage();
         }

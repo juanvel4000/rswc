@@ -6,7 +6,7 @@ rswc is maintained on [sourcehut](https://sr.ht/~juanvel400/rswc) -- this docume
 
 use the [ticket tracker](https://todo.sr.ht/~juanvel400/rswc). when filing a bug include
 
-- your OS and rswc version
+- your OS and rswc version (`rswc -V`)
 - steps to reproduce
 - what you expected vs. what happened
 

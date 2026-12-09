@@ -1,4 +1,4 @@
-.Dd October 30, 2026
+.Dd December 9, 2026
 .Dt RSWC 1
 .Os
 .Sh NAME
@@ -6,7 +6,7 @@
 .Nd retrieve files from the network
 .Sh SYNOPSIS
 .Nm
-.Op Fl Av46
+.Op Fl Av46V
 .Op Fl o Ar output
 .Op Fl T Ar timeout
 .Ar url
@@ -23,6 +23,10 @@ enable verbose output.
 use IPv4 addresses only.
 .It Fl 6
 use IPv6 addresses only.
+.It Fl V
+print the
+.Nm
+version.
 .It Fl o Ar output
 write the retrieved data to
 .Ar output .

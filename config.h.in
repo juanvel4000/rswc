@@ -1,0 +1,6 @@
+#ifndef RSWC_CONFIG_H
+#define RSWC_CONFIG_H
+
+#mesondefine RSWC_VERSION
+
+#endif /* RSWC_CONFIG_H */
