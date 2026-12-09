@@ -4,12 +4,14 @@ a tiny utility to download files from the network.
 
 rswc uses a vendored port of the BSD `fetch(3)` library to provide a simple interface for retrieving the contents of a URL.
 
+rswc is inspired by the FreeBSD `fetch(1)` utility.
+
 ## quick start
 
 ```sh
-meson setup build # setup the project
-meson compile -C build # compile the project
-meson install -C build # install the project
+meson setup build
+meson compile -C build
+meson install -C build
 ```
 
 ## requirements
