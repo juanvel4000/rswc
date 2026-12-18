@@ -6,12 +6,14 @@ project(
     'warning_level=3',
     'c_std=c89',
     'werror=false',
-    'c_args=-Wall -Wextra',
   ],
   license: 'BSD-3-Clause',
   license_files: ['LICENSE', 'THIRD-PARTY-LICENSES'],
   meson_version: '>=1.1',
 )
+
+add_project_arguments('-D_XOPEN_SOURCE=700', language: 'c')
+add_project_arguments('-D_DEFAULT_SOURCE', language: 'c')
 
 inc = include_directories('include')
 

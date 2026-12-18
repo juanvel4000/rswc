@@ -14,13 +14,18 @@ meson compile -C build
 meson install -C build
 ```
 
-## build dependencies
+## building
 
-- meson (or muon)
+### dependencies
+
+build-time dependencies include:
+
+- meson
 - a meson backend (e.g. `ninja`)
-- a C89 compiler (e.g. `gcc`)
+- a C compiler (e.g. `gcc`)
+- a `libc` with POSIX interfaces
 
-## runtime dependencies
+runtime dependencies include:
 
 - openssl
 
@@ -32,7 +37,7 @@ rswc https://example.com/file.tar.gz
 # download a url to a specific output
 rswc -o file.tgz https://example.com/file.tar.gz
 # download a url with a fixed timeout
-rswc -T 30 https://example.com/file.tar.gz
+rswc -T 10 https://example.com/file.tar.gz
 # download a file using IPv6
 rswc -6 https://example.com/file.tar.gz
 # download a file using IPv4
