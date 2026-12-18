@@ -1,6 +1,7 @@
 #include <errno.h>
 #include <libfetch/fetch.h>
 #include <netdb.h>
+#include <rswc/fetch.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -52,14 +53,14 @@ int rswc_fetch_data(const char *url, FILE *fp, int timeout,
 
     while ((n = fetchIO_read(fetch, buf, sizeof buf)) > 0) {
         if (fwrite(buf, 1, (size_t)n, fp) != (size_t)n) {
-            fprintf(stderr, "rswc: %s\n", strerror(errno));
+            fprintf(stderr, "rswc: write: %s\n", strerror(errno));
             ret = 1;
             break;
         }
     }
 
     if (n < 0) {
-        rswc_fetch_print_error();
+        fprintf(stderr, "rswc: read: %s\n", strerror(errno));
         ret = 1;
     }
 

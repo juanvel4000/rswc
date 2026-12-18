@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - separate build and runtime dependencies in `README.md`
 - add a `-V` flag to print the program's version
 
+### Fixed
+
+- fix error reporting and cleanup on failed fetches
+
 ## [0.1.0] - 2026-10-30
 
 ### Added

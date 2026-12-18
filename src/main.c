@@ -61,7 +61,8 @@ int main(int argc, char **argv)
             break;
         case 'V':
             printf("rswc %s\n", RSWC_VERSION);
-            return EXIT_FAILURE;
+            return EXIT_SUCCESS;
+        default:
         case '?':
             usage();
         }
@@ -73,8 +74,12 @@ int main(int argc, char **argv)
     argv += optind;
     argc -= optind;
 
-    if (output != NULL && strcmp(output, "-") == 0)
-        return rswc_fetch_data(argv[0], stdout, timeout, fetchflags);
+    if (output != NULL && strcmp(output, "-") == 0) {
+        res = rswc_fetch_data(argv[0], stdout, timeout, fetchflags);
+        if (fflush(stdout) != 0)
+            res = 1;
+        return res;
+    }
 
     if (output == NULL) {
         inferred = rswc_fetch_filename(argv[0]);
@@ -85,7 +90,7 @@ int main(int argc, char **argv)
 
     fp = fopen(output, "wb");
     if (fp == NULL) {
-        fprintf(stderr, "rswc: %s\n", strerror(errno));
+        fprintf(stderr, "rswc: %s: %s\n", output, strerror(errno));
         free(inferred);
         return EXIT_FAILURE;
     }
@@ -93,9 +98,12 @@ int main(int argc, char **argv)
     res = rswc_fetch_data(argv[0], fp, timeout, fetchflags);
 
     if (fclose(fp) != 0) {
-        fprintf(stderr, "rswc: %s\n", strerror(errno));
+        fprintf(stderr, "rswc: %s: %s\n", output, strerror(errno));
         res = 1;
     }
+
+    if (res != 0)
+        unlink(output);
 
     free(inferred);
     return res;
